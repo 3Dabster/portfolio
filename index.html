@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Портфолио Николая Кочерина — 3D-визуализация интерьеров, экстерьеров и коммерческих пространств.">
+  <meta name="theme-color" content="#000000">
+  <title>Николай Кочерин — портфолио</title>
+  <meta property="og:title" content="Николай Кочерин — портфолио 3D-визуализатора">
+  <meta property="og:description" content="Визуализация интерьеров, архитектуры и коммерческих пространств.">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="images/ui/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="images/ui/favicon-32.png" sizes="32x32">
+  <link rel="apple-touch-icon" href="images/ui/apple-touch-icon.png">
+  <link rel="stylesheet" href="css/styles.css?v=7">
+  <link rel="stylesheet" href="css/enhancements.css?v=8">
+</head>
+<body>
+  <a class="skip-link" href="#about">Перейти к содержимому</a>
+  <nav class="site-nav container" aria-label="Главная навигация">
+    <a class="site-logo" href="#top" aria-label="Николай Кочерин, главная">НК<span>.</span></a>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="nav-links">Меню</button>
+    <div class="nav-links" id="nav-links">
+      <a href="#about">Обо мне</a><a href="#projects">Проекты</a><a href="#contacts">Контакты</a>
+    </div>
+    <button class="theme-toggle" type="button" aria-pressed="false">Светлая тема</button>
+  </nav>
+  <main class="container" id="top">
+    <header class="hero">
+      <div class="hero-copy"><h1>PORTFOLIO</h1><p>Кочерин Николай</p></div>
+      <div class="hero-art"><img src="images/ui/big-3ds-autocad.webp?v=2" alt="Объёмная композиция из логотипов 3ds Max и AutoCAD" fetchpriority="high"></div>
+    </header>
+
+    <section id="about" class="about" aria-label="Обо мне">
+      <p>Меня зовут Николай, я <span>дизайнер-визуализатор</span> с опытом создания фотореалистичных изображений для интерьеров, экстерьеров и коммерческих пространств.<br><span>Моя задача</span> — сделать красивую и информативную картинку, точно передать идею проекта, технические нюансы и атмосферу будущего объекта.</p>
+      <div class="skills">
+        <article class="skill"><h2>3D моделирование</h2><img class="skill-icon app-logo" src="images/ui/3ds.webp" alt="Логотип 3ds Max" width="106" height="106"><p>3ds Max</p></article>
+        <article class="skill"><h2>Дизайн<br>интерфейсов</h2><img class="skill-icon app-logo" src="images/ui/figma.webp" alt="Логотип Figma" width="106" height="106"><p>Figma</p></article>
+        <article class="skill"><h2>Чертежи</h2><img class="skill-icon app-logo" src="images/ui/autocad.webp" alt="Логотип AutoCAD" width="106" height="106"><p>AutoCAD</p></article>
+        <article class="skill"><h2>Постобработка</h2><img class="skill-icon app-logo" src="images/ui/photoshop.webp" alt="Логотип Adobe Photoshop" width="106" height="106"><p>Adobe Photoshop</p></article>
+      </div>
+    </section>
+
+    <section class="projects" id="projects" aria-labelledby="projects-title">
+      <h2 class="section-heading" id="projects-title">Избранные проекты</h2>
+      <div class="project-filters" role="group" aria-label="Фильтр проектов">
+        <button type="button" data-filter="all" aria-pressed="true">Все проекты</button>
+        <button type="button" data-filter="commercial" aria-pressed="false">Коммерческие</button>
+        <button type="button" data-filter="residential" aria-pressed="false">Жилые</button>
+      </div>
+      <p class="filter-status visually-hidden" role="status" aria-live="polite"></p>
+      <!-- Замените src у изображений файлами из папки images. Подпись исчезнет автоматически. -->
+      <article class="project" data-project="mirage" data-category="commercial"><h3>MIRAGE Cinema</h3><p class="project-type">Пик &amp; Европолис</p><div class="gallery" data-title="MIRAGE Cinema" data-labels="Главный ракурс фойе|Коридор кинотеатра|Входная зона|Кинобар"></div></article>
+      <article class="project" data-project="kapsula" data-category="commercial"><h3>КАПСУЛА</h3><p class="project-type">Бар</p><div class="gallery" data-title="КАПСУЛА" data-labels="Главный ракурс бара|Барная стойка|Зона отдыха|Детали интерьера"></div></article>
+      <article class="project" data-project="gulliver" data-category="commercial"><h3>ГУЛЛИВЕР</h3><p class="project-type">Фуд-корт</p><div class="gallery" data-title="ГУЛЛИВЕР" data-labels="Общий вид фуд-корта|Зона посадки|Обеденный зал|Входная зона"></div></article>
+      <article class="project" data-project="cibus" data-category="commercial"><h3>CIBUS</h3><p class="project-type">Ресторан</p><div class="gallery" data-title="CIBUS" data-labels="Главный зал ресторана|Малый зал|Гардероб|Детали интерьера"></div></article>
+      <article class="project" data-project="kinofocus" data-category="commercial"><h3>KINOFOCUS</h3><div class="gallery" data-title="KINOFOCUS" data-labels="Фойе и кинобар|Зал с оранжевыми креслами|Серый кинозал|Бежевый кинозал"></div></article>
+      <article class="project" data-project="village" data-category="residential"><h3>КОТТЕДЖНЫЙ ПОСЕЛОК</h3><div class="gallery" data-title="Коттеджный поселок" data-labels="Ночной вид коттеджей"></div></article>
+      <article class="project" data-project="apartment" data-category="residential"><h3>КВАРТИРА</h3><div class="gallery" data-title="Квартира" data-labels="Интерьер спальни|Гостиная|Планировка квартиры"></div></article>
+    </section>
+    <div class="back-top"><a href="#top" aria-label="Вернуться наверх">↑</a></div>
+  </main>
+  <footer id="contacts"><div class="footer-inner"><h2>Контакты</h2><a href="mailto:nikolajkocenin@gmail.com"><span aria-hidden="true">✉</span>nikolajkocenin@gmail.com</a><a href="tel:+79005048737"><span aria-hidden="true">↗</span>8 900 504-87-37</a></div></footer>
+  <dialog class="lightbox" aria-label="Просмотр проекта"><button class="close" aria-label="Закрыть">×</button><button class="previous" aria-label="Предыдущее изображение">‹</button><div class="lightbox-content"></div><button class="next" aria-label="Следующее изображение">›</button><p class="lightbox-caption"></p></dialog>
+  <script src="js/vendor/gsap.min.js"></script>
+  <script src="js/app.js?v=6"></script>
+</body>
+</html>
