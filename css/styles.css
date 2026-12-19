@@ -1,0 +1,519 @@
+:root {
+  color-scheme:dark;
+  --red:#ff3537;
+  --line:#c52b2e;
+  --text:#d4d4d4;
+  --background:#000;
+  --surface:#292929;
+  --font:Arial,Helvetica,sans-serif;
+  --space:24px
+}
+* {
+  box-sizing:border-box
+}
+html {
+  scroll-behavior:smooth;
+  scroll-padding-top:30px
+}
+body {
+  margin:0;
+  background:var(--background);
+  color:var(--text);
+  font-family:var(--font);
+  font-weight:400
+}
+.container {
+  max-width:1140px;
+  margin:auto;
+  padding:0 40px
+}
+.hero {
+  min-height:690px;
+  display:flex;
+  align-items:flex-start;
+  position:relative;
+  padding-top:205px
+}
+.hero-copy {
+  position:relative;
+  z-index:2
+}
+h1 {
+  font-size:clamp(54px,8.5vw,104px);
+  font-weight:400;
+  line-height:1.05;
+  letter-spacing:1px;
+  color:var(--red);
+  margin:0;
+  position:relative
+}
+h1:after {
+  content:"";
+  display:block;
+  height:4px;
+  border-radius:4px;
+  background:var(--line);
+  margin:15px -18px 0
+}
+.hero-copy>p {
+  font-size:38px;
+  margin-top:55px
+}
+.hero-art {
+  position:absolute;
+  right:-20px;
+  top:125px;
+  width:510px;
+  height:430px
+}
+.about>p {
+  position:relative;
+  font-size:23px;
+  line-height:1.65;
+  margin:0 -25px
+}
+.about>p:before {
+  content:"";
+  position:absolute;
+  left:-13px;
+  top:0;
+  width:50px;
+  height:42px;
+  border-top:4px solid var(--line);
+  border-left:4px solid var(--line);
+  border-radius:3px
+}
+.about>p span {
+  color:var(--red)
+}
+.skills {
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:55px;
+  margin:75px -10px 0
+}
+.skill {
+  background:var(--surface);
+  border-radius:40px;
+  box-shadow:8px -8px 0 var(--line);
+  min-height:250px;
+  display:flex;
+  align-items:center;
+  flex-direction:column;
+  padding:17px 10px 20px
+}
+.skill h2 {
+  text-transform:uppercase;
+  font-size:15px;
+  line-height:1.6;
+  font-weight:400;
+  text-align:center;
+  margin:0 0 12px;
+  min-height:47px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  position:relative
+}
+.skill h2:after {
+  position:absolute;
+  content:"";
+  height:2px;
+  background:var(--line);
+  width:116px;
+  bottom:-4px;
+  left:50%;
+  transform:translateX(-50%)
+}
+.skill p {
+  font-size:16px;
+  margin:12px 0 0
+}
+.skill-icon {
+  height:106px;
+  width:106px;
+  display:grid;
+  place-items:center;
+  margin-top:4px
+}
+.projects {
+  margin-top:172px
+}
+.project {
+  margin-bottom:170px
+}
+.project h3 {
+  color:var(--red);
+  font-size:57px;
+  line-height:1.2;
+  font-weight:400;
+  margin:0 0 20px;
+  position:relative
+}
+.project h3:after {
+  content:"";
+  display:block;
+  width:370px;
+  max-width:80%;
+  height:4px;
+  background:var(--line);
+  border-radius:4px;
+  margin:12px 0 0 -13px
+}
+.project-type {
+  font-size:37px;
+  margin:0 0 45px
+}
+.gallery {
+  display:grid;
+  grid-template-columns:minmax(0,3.65fr) minmax(0,1fr);
+  gap:32px;
+  margin-top:45px;
+  position:relative
+}
+.gallery:after {
+  content:"";
+  position:absolute;
+  bottom:-10px;
+  right:-14px;
+  height:42px;
+  width:62px;
+  border-bottom:4px solid var(--line);
+  border-right:4px solid var(--line);
+  border-radius:2px;
+  pointer-events:none
+}
+.image-slot {
+  position:relative;
+  overflow:hidden;
+  padding:0;
+  border:1px solid #252525;
+  background:linear-gradient(135deg,#191919,#0a0a0a);
+  color:#8f8f8f;
+  font:inherit;
+  cursor:zoom-in;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  width:100%;
+  aspect-ratio:16/9
+}
+.image-slot:before,.image-slot:after {
+  content:"";
+  position:absolute;
+  width:120%;
+  height:1px;
+  background:#ffffff05;
+  transform:rotate(29deg)
+}
+.image-slot:after {
+  transform:rotate(-29deg)
+}
+.image-slot img {
+  position:absolute;
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  z-index:2
+}
+.slot-label {
+  position:relative;
+  z-index:1;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:12px;
+  text-align:center;
+  padding:15px;
+  font-size:14px;
+  line-height:1.5
+}
+.slot-label strong {
+  font-weight:400;
+  color:#bbb;
+  font-size:18px
+}
+.slot-label small {
+  color:#696969;
+  font-size:11px
+}
+.slot-label .image-symbol {
+  font-size:32px;
+  color:#954345
+}
+.thumbnails {
+  display:flex;
+  flex-direction:column;
+  justify-content:space-between;
+  gap:17px
+}
+.thumbnails .image-slot {
+  overflow:visible
+}
+.thumbnails .image-slot:after {
+  width:30%;
+  height:3px;
+  background:var(--line);
+  bottom:-10px;
+  transform:none
+}
+.thumbnails .slot-label {
+  gap:4px;
+  font-size:11px;
+  padding:8px
+}
+.thumbnails .slot-label strong {
+  font-size:13px
+}
+.thumbnails .image-symbol,.thumbnails small {
+  display:none
+}
+.image-slot:hover {
+  border-color:var(--line)
+}
+button:focus-visible,a:focus-visible {
+  outline:2px solid var(--red);
+  outline-offset:6px
+}
+.back-top {
+  display:flex;
+  justify-content:flex-end;
+  margin-top:-120px;
+  margin-bottom:25px
+}
+.back-top a {
+  border:2px solid var(--red);
+  color:var(--red);
+  border-radius:50%;
+  width:43px;
+  height:43px;
+  display:grid;
+  place-items:center;
+  text-decoration:none;
+  font-size:40px;
+  line-height:1
+}
+footer {
+  background:#df5557;
+  color:#000;
+  border-radius:20px 20px 0 0;
+  padding:27px 0 45px
+}
+.footer-inner {
+  max-width:1060px;
+  margin:auto;
+  padding:0 40px
+}
+.footer-inner h2 {
+  font-weight:400;
+  font-size:23px;
+  margin:0 0 18px 38px
+}
+.footer-inner h2:after {
+  content:"";
+  display:block;
+  width:64px;
+  height:2px;
+  background:#000;
+  margin:4px 0 0 17px
+}
+.footer-inner a {
+  display:flex;
+  gap:15px;
+  align-items:center;
+  width:fit-content;
+  color:#000;
+  font-size:16px;
+  margin-top:15px
+}
+.footer-inner a span {
+  font-size:28px;
+  width:24px
+}
+.lightbox {
+  position:fixed;
+  inset:0;
+  background:#080808;
+  border:1px solid #444;
+  color:#ddd;
+  width:min(1100px,94vw);
+  max-height:94dvh;
+  padding:55px 55px 25px;
+  overflow:auto
+}
+.lightbox::backdrop {
+  background:#000e
+}
+.lightbox button {
+  background:transparent;
+  color:#ddd;
+  border:0;
+  cursor:pointer;
+  font-size:45px;
+  position:absolute
+}
+.close {
+  right:14px;
+  top:0
+}
+.previous {
+  left:10px;
+  top:45%
+}
+.next {
+  right:10px;
+  top:45%
+}
+.lightbox-content .image-slot {
+  cursor:default
+}
+.lightbox-caption {
+  text-align:center;
+  margin:20px 0 0;
+  font-size:15px
+}
+body:has(dialog[open]) {
+  overflow:hidden
+}
+@media(max-width:800px) {
+  .container {
+  padding:0 25px
+}
+.hero {
+  min-height:560px;
+  padding-top:115px
+}
+.hero-copy>p {
+  font-size:27px;
+  margin-top:35px
+}
+.hero-art {
+  width:330px;
+  height:290px;
+  top:220px;
+  right:0;
+  opacity:.8
+}
+.about>p {
+  margin:0;
+  font-size:18px
+}
+.skills {
+  gap:25px;
+  grid-template-columns:repeat(2,1fr);
+  margin:45px 5px 0
+}
+.skill {
+  min-height:230px
+}
+.projects {
+  margin-top:100px
+}
+.project {
+  margin-bottom:95px
+}
+.project h3 {
+  font-size:clamp(28px,6vw,46px);
+  overflow-wrap:anywhere
+}
+.project-type {
+  font-size:27px;
+  margin-bottom:25px
+}
+.gallery {
+  gap:14px;
+  margin-top:30px;
+  grid-template-columns:1fr
+}
+.thumbnails {
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:12px
+}
+.thumbnails .image-slot {
+  aspect-ratio:16/10
+}
+.slot-label strong {
+  font-size:16px
+}
+.thumbnails .slot-label {
+  font-size:10px
+}
+.thumbnails .slot-label strong {
+  font-size:11px
+}
+.gallery:after {
+  right:-9px
+}
+.back-top {
+  margin-top:-45px
+}
+.footer-inner {
+  padding:0 25px
+}
+.lightbox {
+  padding:50px 35px 20px
+}
+
+}
+@media(prefers-reduced-motion:reduce) {
+  html {
+  scroll-behavior:auto
+}
+
+}
+
+/* Один ракурс поселка;
+   компактная колонка изображений квартиры. */
+.gallery-single {
+  display:block;
+  width:100%
+}
+
+.gallery-single:after {
+  display:none
+}
+
+.project[data-project="apartment"] .thumbnails {
+  justify-content:flex-start
+}
+
+.project[data-project="apartment"] .thumbnails .image-slot:last-child {
+  aspect-ratio:1
+}
+
+.project[data-project="apartment"] .thumbnails .image-slot:last-child img {
+  object-fit:contain;
+  background:#111
+}
+
+@media(max-width:800px) {
+  .gallery-single {
+  width:100%
+}
+.project[data-project="apartment"] .thumbnails {
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  align-items:start
+}
+
+}
+
+/* Готовые логотипы;
+   чёрные поля исходной композиции скрыты контейнером. */
+.app-logo {
+  object-fit:contain;
+  display:block
+}
+
+.hero-art {
+  overflow:hidden;
+  opacity:1
+}
+
+.hero-art>img {
+  display:block;
+  width:100%;
+  height:100%;
+  object-fit:contain;
+  mix-blend-mode:normal
+}

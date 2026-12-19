@@ -1,0 +1,102 @@
+/* Reset and accessibility shared by all layouts. */
+button, input, textarea { font: inherit; }
+button, a { -webkit-tap-highlight-color: transparent; }
+img { max-width: 100%; }
+[hidden] { display: none; }
+.visually-hidden, .skip-link:not(:focus) {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.skip-link:focus { position: fixed; top: 10px; left: 10px; z-index: 20; padding: 12px; background: var(--background); color: var(--red); }
+.site-nav { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space); padding-top: 24px; min-height: 76px; }
+.site-logo { font-size: 24px; font-weight: bold; margin-right: auto; }
+.site-logo span { color: var(--red); }
+.site-nav a { color: var(--text); text-decoration: none; }
+.site-nav a:hover { color: var(--red); }
+.nav-links { display: flex; gap: var(--space); }
+.theme-toggle, .menu-toggle, .project-filters button { background: var(--surface); color: var(--text); border: 1px solid #777; border-radius: 6px; padding: 10px 14px; cursor: pointer; min-height: 44px; }
+.menu-toggle { display: none; }
+.project-filters { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 65px; }
+.project-filters [aria-pressed="true"] { background: var(--red); color: #000; border-color: var(--red); }
+.section-heading { font-size: 23px; font-weight: normal; margin: 0 0 24px; }
+.hero { padding-top: 130px; min-height: 615px; }
+.hero-art { top: 50px; }
+.lightbox-content .image-slot img { object-fit: contain; }
+.lightbox button { min-width: 44px; min-height: 44px; }
+.project h3 { overflow-wrap: anywhere; }
+html[data-theme="light"] { color-scheme: light; --background: #f7f5f2; --text: #252525; --surface: #e3e0dc; --red: #b5151a; --line: #b5151a; }
+html[data-theme="light"] .lightbox { background: var(--background); color: var(--text); }
+html[data-theme="light"] .lightbox button { color: var(--text); }
+html[data-theme="light"] .project-filters [aria-pressed="true"] { color: #fff; }
+/* Tablet: 481–1024 px. */
+@media (min-width: 481px) and (max-width: 1024px) {
+  .container { padding-left: 32px; padding-right: 32px; }
+  .skills { gap: 28px; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .about > p { margin: 0; }
+  .hero-art { right: 0; width: 44%; }
+  .hero-copy h1 { font-size: clamp(54px, 8.5vw, 87px); }
+  .hero-copy > p { font-size: 30px; }
+}
+/* Mobile: includes the required 400 px viewport. */
+@media (max-width: 480px) {
+  .container { padding-left: 22px; padding-right: 22px; }
+  .site-nav { position: relative; flex-wrap: wrap; gap: 10px; }
+  .menu-toggle { display: block; }
+  .nav-links { display: none; width: 100%; order: 4; flex-direction: column; padding: 16px 0; gap: 20px; }
+  .nav-links.is-open { display: flex; }
+  .theme-toggle, .menu-toggle { padding: 8px 10px; font-size: 13px; }
+  .hero { padding-top: 70px; min-height: 520px; }
+  .hero-copy h1 { font-size: clamp(36px, 11vw, 53px); letter-spacing: 0; }
+  h1:after { margin-left: 0; margin-right: 0; }
+  .hero-copy > p { font-size: 25px; margin-top: 28px; }
+  .hero-art { top: 220px; right: 0; width: 280px; max-width: 100%; height: 245px; }
+  .skills { gap: 22px; margin-left: 0; margin-right: 5px; }
+  .skill { padding-left: 5px; padding-right: 5px; border-radius: 25px; }
+  .skill h2 { font-size: 12px; }
+  .skill p { font-size: 12px; }
+  .skill h2:after { width: 95px; }
+  .project h3 { font-size: 30px; }
+  .project-filters { gap: 8px; }
+  .project-filters button { font-size: 13px; padding: 9px; }
+  .thumbnails .slot-label strong { font-size: 10px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms; transition-duration: 0.01ms; }
+}
+
+/* Separate columns keep the artwork clear of the title at every desktop width. */
+@media (min-width: 801px) {
+  .hero {
+    display: grid;
+    grid-template-columns: max-content minmax(0, 1fr);
+    column-gap: 32px;
+  }
+  .hero-art {
+    position: relative;
+    top: -80px;
+    right: auto;
+    width: 100%;
+    height: 430px;
+  }
+}
+@media (max-width: 800px) {
+  .hero {
+    display: flex;
+    flex-direction: column;
+    gap: 32px;
+    min-height: 0;
+    padding-bottom: 70px;
+  }
+  .hero-art {
+    position: static;
+    align-self: flex-end;
+    width: min(330px, 100%);
+    height: 280px;
+  }
+}
